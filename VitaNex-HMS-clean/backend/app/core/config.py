@@ -34,11 +34,15 @@ class Settings:
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./vitanex_hms.db")
     AUTO_CREATE_SCHEMA: bool = os.getenv("AUTO_CREATE_SCHEMA", "false").lower() == "true"
 
-    HOSPITAL_NAME: str = os.getenv("HOSPITAL_NAME", "VitaNex Memorial Hospital & Research Center")
+    COUNTRY: str = os.getenv("COUNTRY", "Sri Lanka")
+    CURRENCY: str = os.getenv("CURRENCY", "LKR")
+    LOCALE: str = os.getenv("LOCALE", "en-LK")
+    DATE_FORMAT: str = os.getenv("DATE_FORMAT", "DD/MM/YYYY")
+    HOSPITAL_NAME: str = os.getenv("HOSPITAL_NAME", "VitaNex Demonstration Hospital")
     HOSPITAL_CODE: str = os.getenv("HOSPITAL_CODE", "VN-HMS-001")
-    HOSPITAL_ADDRESS: str = os.getenv("HOSPITAL_ADDRESS", "742 Evergreen Healthcare Blvd, Medical District, NY 10001")
-    HOSPITAL_PHONE: str = os.getenv("HOSPITAL_PHONE", "+1 (800) 848-2639")
-    HOSPITAL_EMAIL: str = os.getenv("HOSPITAL_EMAIL", "support@vitanex-hms.health")
+    HOSPITAL_ADDRESS: str = os.getenv("HOSPITAL_ADDRESS", "Sri Lanka")
+    HOSPITAL_PHONE: str = os.getenv("HOSPITAL_PHONE", "+94")
+    HOSPITAL_EMAIL: str = os.getenv("HOSPITAL_EMAIL", "support@vitanex-hms.demo")
     HOSPITAL_TIMEZONE: str = os.getenv("HOSPITAL_TIMEZONE", "Asia/Colombo")
 
     CORS_ORIGINS: List[str] = _get_cors_origins()
