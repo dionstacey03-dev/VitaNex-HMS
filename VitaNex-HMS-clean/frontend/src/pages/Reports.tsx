@@ -113,7 +113,7 @@ export default function Reports() {
                   { label: 'Total Patients', value: metrics.total_patients || 0, icon: Users, color: 'text-blue-600', bg: 'bg-blue-50 dark:bg-blue-900/20' },
                   { label: 'Total Appointments', value: metrics.total_appointments || 0, icon: Calendar, color: 'text-teal-600', bg: 'bg-teal-50 dark:bg-teal-900/20' },
                   { label: 'Inpatient Admissions', value: metrics.total_admissions || 0, icon: BedDouble, color: 'text-purple-600', bg: 'bg-purple-50 dark:bg-purple-900/20' },
-                  { label: 'Total Revenue', value: `$${(metrics.total_revenue || 0).toLocaleString()}`, icon: DollarSign, color: 'text-green-600', bg: 'bg-green-50 dark:bg-green-900/20' },
+                  { label: 'Total Revenue', value: formatLKR(metrics.total_revenue || 0), icon: DollarSign, color: 'text-green-600', bg: 'bg-green-50 dark:bg-green-900/20' },
                 ].map(({ label, value, icon: Icon, color, bg }) => (
                   <div key={label} className={`rounded-2xl p-5 ${bg} border border-white/60 dark:border-gray-700`}>
                     <Icon className={`w-6 h-6 ${color} mb-3`} />
@@ -173,7 +173,7 @@ export default function Reports() {
                 ].map(({ label, value, color }) => (
                   <div key={label} className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 p-5">
                     <div className="text-xs text-gray-400 mb-1">{label}</div>
-                    <div className={`text-3xl font-bold ${color}`}>${Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                    <div className={`text-3xl font-bold ${color}`}>{formatLKR(Number(value))}</div>
                   </div>
                 ))}
               </div>
@@ -186,8 +186,8 @@ export default function Reports() {
                     <BarChart data={metrics.revenue_trend}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                       <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                      <YAxis tick={{ fontSize: 11 }} tickFormatter={v => `$${(v / 1000).toFixed(0)}k`} />
-                      <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 24px rgba(0,0,0,0.1)' }} formatter={(v: any) => [`$${Number(v).toLocaleString()}`, 'Revenue']} />
+                      <YAxis tick={{ fontSize: 11 }} tickFormatter={v => `LKR ${(v / 1000).toFixed(0)}k`} />
+                      <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 24px rgba(0,0,0,0.1)' }} formatter={(v: any) => [formatLKR(Number(v)), 'Revenue']} />
                       <Bar dataKey="revenue" fill={TEAL} radius={[6, 6, 0, 0]} name="Revenue" />
                     </BarChart>
                   </ResponsiveContainer>
