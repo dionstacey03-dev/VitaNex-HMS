@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { formatLKR } from '../utils/localization';
 import { 
   Pill, Plus, Search, Filter, AlertTriangle, ShieldCheck, 
   Calendar, CheckCircle2, PackageCheck, AlertCircle, ShoppingCart 
@@ -338,7 +339,7 @@ export const Pharmacy: React.FC = () => {
                         </td>
 
                         <td className="py-3 px-4 font-mono font-bold text-navy-800 dark:text-white">
-                          ${med.unit_price.toFixed(2)}
+                          {formatLKR(med.unit_price)}
                         </td>
 
                         <td className="py-3 px-4 text-right">
@@ -564,7 +565,7 @@ export const Pharmacy: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Unit Price ($)</label>
+              <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Unit Price (LKR)</label>
               <input
                 type="number"
                 step="0.01"
