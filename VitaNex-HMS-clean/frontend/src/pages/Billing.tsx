@@ -9,6 +9,7 @@ import { Modal } from '../components/Modal';
 import { PrintInvoice } from '../components/PrintInvoice';
 import { api } from '../services/api';
 import { Invoice, Patient, Payment } from '../types';
+import { formatLKR } from '../utils/localization';
 
 export const Billing: React.FC = () => {
   const [invoices, setInvoices] = useState<Invoice[]>([]);
@@ -38,7 +39,7 @@ export const Billing: React.FC = () => {
   // Payment Form
   const [paymentForm, setPaymentForm] = useState({
     amount_paid: 0,
-    payment_method: 'Credit Card',
+    payment_method: 'Cash',
     transaction_reference: '',
     notes: '',
   });
@@ -128,7 +129,7 @@ export const Billing: React.FC = () => {
     setSelectedInvoiceForPayment(inv);
     setPaymentForm({
       amount_paid: inv.balance_amount,
-      payment_method: 'Credit Card',
+      payment_method: 'Cash',
       transaction_reference: `TXN-${Math.floor(100000 + Math.random() * 900000)}`,
       notes: 'Hospital counter settlement',
     });
@@ -187,13 +188,13 @@ export const Billing: React.FC = () => {
 
         <div className="p-4 rounded-2xl bg-white dark:bg-navy-800 border border-emerald-200 dark:border-emerald-800 bg-emerald-50/20 dark:bg-emerald-950/20">
           <p className="text-xs text-emerald-600 dark:text-emerald-400 uppercase font-bold">Collected Revenue</p>
-          <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">${totalCollected.toFixed(2)}</p>
+          <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">{formatLKR(totalCollected)}</p>
           <p className="text-[11px] text-emerald-700 dark:text-emerald-300 mt-0.5">Cleared into hospital accounts</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-navy-800 border border-amber-200 dark:border-amber-800 bg-amber-50/20 dark:bg-amber-950/20">
           <p className="text-xs text-amber-600 dark:text-amber-400 uppercase font-bold">Outstanding Receivables</p>
-          <p className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">${totalOutstanding.toFixed(2)}</p>
+          <p className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">{formatLKR(totalOutstanding)}</p>
           <p className="text-[11px] text-amber-700 dark:text-amber-300 mt-0.5">Pending patient & insurance payment</p>
         </div>
       </div>
@@ -424,7 +425,7 @@ export const Billing: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-slate-500 mb-1">Insurance Covered ($)</label>
+              <label className="block text-[11px] font-semibold text-slate-500 mb-1">Insurance Covered (LKR)</label>
               <input
                 type="number"
                 value={invoiceForm.insurance_covered}
@@ -438,15 +439,15 @@ export const Billing: React.FC = () => {
           <div className="p-3 rounded-xl bg-slate-100 dark:bg-navy-750 space-y-1 font-mono text-xs">
             <div className="flex justify-between text-slate-600 dark:text-slate-300">
               <span>Subtotal:</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>{formatLKR(subtotal)}</span>
             </div>
             <div className="flex justify-between text-slate-600 dark:text-slate-300">
               <span>Tax ({invoiceForm.tax_percent}%):</span>
-              <span>${taxAmt.toFixed(2)}</span>
+              <span>{formatLKR(taxAmt)}</span>
             </div>
             <div className="flex justify-between font-bold text-sm text-navy-800 dark:text-white border-t border-slate-200 dark:border-navy-700 pt-1">
               <span>Grand Total Payable:</span>
-              <span className="text-vitanex-600 dark:text-vitanex-400">${grandTotal.toFixed(2)}</span>
+              <span className="text-vitanex-600 dark:text-vitanex-400">{formatLKR(grandTotal)}</span>
             </div>
           </div>
 
@@ -481,14 +482,14 @@ export const Billing: React.FC = () => {
             <div>
               <p className="text-slate-500">Invoice Balance Due:</p>
               <p className="text-lg font-black text-rose-600 mt-0.5">
-                ${selectedInvoiceForPayment?.balance_amount?.toFixed(2)}
+                {formatLKR(selectedInvoiceForPayment?.balance_amount)}
               </p>
             </div>
-            <span className="font-mono text-xs text-slate-400">Total: ${selectedInvoiceForPayment?.grand_total?.toFixed(2)}</span>
+            <span className="font-mono text-xs text-slate-400">Total: {formatLKR(selectedInvoiceForPayment?.grand_total)}</span>
           </div>
 
           <div>
-            <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Amount to Pay ($) *</label>
+            <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Amount to Pay (LKR) *</label>
             <input
               type="number"
               step="0.01"
@@ -508,12 +509,12 @@ export const Billing: React.FC = () => {
                 onChange={e => setPaymentForm({ ...paymentForm, payment_method: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-navy-700 bg-white dark:bg-navy-800"
               >
-                <option value="Credit Card">Credit Card</option>
-                <option value="Debit Card">Debit Card</option>
                 <option value="Cash">Cash (Counter)</option>
-                <option value="UPI / Online">Online Payment (UPI/Stripe)</option>
-                <option value="Insurance Claim">Insurance Direct Settlement</option>
-                <option value="Bank Transfer">Bank Wire Transfer</option>
+                <option value="Card">Card Payment</option>
+                <option value="Cash">Cash (Counter)</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Insurance Claim">Insurance Claim</option>
+                <option value="Cheque">Cheque</option>
               </select>
             </div>
 
