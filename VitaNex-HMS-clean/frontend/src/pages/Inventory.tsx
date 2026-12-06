@@ -235,7 +235,7 @@ export default function Inventory() {
                             </span>
                           </td>
                           <td className="px-5 py-4 text-sm text-gray-500 dark:text-gray-400">{item.minimum_stock_level}</td>
-                          <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300">{item.unit_price ? `$${item.unit_price.toFixed(2)}` : '—'}</td>
+                          <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300">{item.unit_price ? formatLKR(item.unit_price) : '—'}</td>
                           <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300">{item.location || '—'}</td>
                           <td className="px-5 py-4">
                             <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${isLow ? 'bg-orange-100 text-orange-700' : 'bg-green-100 text-green-700'}`}>
@@ -382,7 +382,7 @@ export default function Inventory() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Unit Price ($)</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Unit Price (LKR)</label>
                   <input type="number" step="0.01" value={form.unit_price} onChange={e => setForm(f => ({ ...f, unit_price: e.target.value }))}
                     className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
                     placeholder="0.00" min="0" />
