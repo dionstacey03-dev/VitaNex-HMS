@@ -21,41 +21,36 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [token, setToken] = useState<string | null>(() => localStorage.getItem('vitanex_token'));
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const initAuth = async () => {
-    setIsLoading(true);
-    const storedToken = localStorage.getItem('vitanex_token');
-    
-    if (storedToken) {
+  useEffect(() => {
+    let active = true;
+
+    const initAuth = async () => {
+      const storedToken = localStorage.getItem('vitanex_token');
+      if (!storedToken) {
+        if (active) setIsLoading(false);
+        return;
+      }
+
       try {
         const currentUser = await api.getMe();
-        setUser(currentUser);
-        setToken(storedToken);
+        if (active) {
+          setUser(currentUser);
+          setToken(storedToken);
+        }
       } catch (err) {
-        console.warn('Stored token is invalid or expired:', err);
-        localStorage.removeItem('vitanex_token');
-        setToken(null);
-        setUser(null);
+        if (active) {
+          console.warn('Stored token is invalid or expired:', err);
+          localStorage.removeItem('vitanex_token');
+          setToken(null);
+          setUser(null);
+        }
+      } finally {
+        if (active) setIsLoading(false);
       }
-    }
-    setIsLoading(false);
-  };
+    };
 
-  const autoDemoLogin = async () => {
-    try {
-      const res = await api.login({ username_or_email: 'admin', password: 'vitanex123' });
-      localStorage.setItem('vitanex_token', res.access_token);
-      setToken(res.access_token);
-      setUser(res.user);
-    } catch (e) {
-      console.error('Demo auto-login error:', e);
-      localStorage.removeItem('vitanex_token');
-      setToken(null);
-      setUser(null);
-    }
-  };
-
-  useEffect(() => {
-    initAuth();
+    void initAuth();
+    return () => { active = false; };
   }, []);
 
   const login = async (username_or_email: string, password: string) => {
@@ -83,9 +78,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('vitanex_token', res.access_token);
       setToken(res.access_token);
       setUser(res.user);
-    } catch (err) {
-      console.error('Switch role failed:', err);
-      throw err;
     } finally {
       setIsLoading(false);
     }
@@ -95,27 +87,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const currentUser = await api.getMe();
       setUser(currentUser);
-    } catch (e) {
-      console.error('Failed to refresh user:', e);
+    } catch (err) {
+      console.error('Failed to refresh user:', err);
     }
   };
 
   const role = user?.role?.name || 'guest';
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        token,
-        role,
-        isAuthenticated: !!user && !!token,
-        isLoading,
-        login,
-        logout,
-        switchRole,
-        refreshUser,
-      }}
-    >
+    <AuthContext.Provider value={{
+      user,
+      token,
+      role,
+      isAuthenticated: !!user && !!token,
+      isLoading,
+      login,
+      logout,
+      switchRole,
+      refreshUser,
+    }}>
       {children}
     </AuthContext.Provider>
   );
