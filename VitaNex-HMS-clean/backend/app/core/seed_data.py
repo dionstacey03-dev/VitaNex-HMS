@@ -711,15 +711,19 @@ def seed_database(db: Session):
 
     # 19. Hospital Settings
     settings_data = [
-        ("hospital_name", "VitaNex Memorial Hospital & Research Center", "Branding", "Official legal registered hospital healthcare facility name"),
+        ("hospital_name", "VitaNex Demonstration Hospital", "Branding", "Official legal registered hospital healthcare facility name"),
         ("hospital_code", "VN-HMS-001", "System", "Unique hospital license and identifier code"),
         ("tagline", "Smarter Care. Connected Health.", "Branding", "Public institutional healthcare motto"),
-        ("contact_phone", "+1 (800) 848-2639", "Contact", "Main hospital switchboard customer assistance phone number"),
-        ("emergency_phone", "+1 (800) 911-8482", "Contact", "24/7 Rapid response emergency ambulance hotline"),
+        ("contact_phone", "+94", "Contact", "Main hospital switchboard customer assistance phone number"),
+        ("emergency_phone", "1990 (Suwa Seriya)", "Contact", "24/7 Rapid response emergency ambulance hotline"),
         ("contact_email", "support@vitanex-hms.health", "Contact", "Official administrative correspondence email"),
-        ("currency_symbol", "$", "Finance", "Standard default financial display currency symbol"),
-        ("hospital_timezone", "America/New_York (EST)", "Localization", "Official operational hospital time zone"),
-        ("tax_rate_percent", "5.0", "Finance", "Standard value added healthcare services tax percentage"),
+        ("currency_symbol", "LKR", "Finance", "Standard default financial display currency symbol"),
+        ("hospital_timezone", "Asia/Colombo", "Localization", "Official operational hospital time zone"),
+        ("country", "Sri Lanka", "Localization", "Hospital operating country"),
+        ("currency", "LKR", "Finance", "ISO 4217 currency code"),
+        ("date_format", "DD/MM/YYYY", "Localization", "Sri Lankan date display format"),
+        ("language", "en", "Localization", "Default language; Sinhala and Tamil translations are not yet included"),
+        ("tax_rate_percent", "0.0", "Finance", "Standard value added healthcare services tax percentage"),
         ("default_consultation_fee", "120.0", "Clinical", "Base standard outpatient general consultation tariff"),
     ]
     for key, val, cat, desc in settings_data:
