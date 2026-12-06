@@ -1,6 +1,7 @@
 import React from 'react';
 import { Invoice } from '../types';
 import { Printer, Activity, X } from 'lucide-react';
+import { formatLKR, formatSriLankaDate } from '../utils/localization';
 
 interface PrintInvoiceProps {
   invoice: Invoice;
@@ -45,12 +46,12 @@ export const PrintInvoice: React.FC<PrintInvoiceProps> = ({ invoice, onClose }) 
             </div>
             <div>
               <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
-                VitaNex Memorial Hospital & Research Center
+                VitaNex Demonstration Hospital
               </h1>
               <p className="text-xs text-slate-500">
-                742 Evergreen Healthcare Blvd, Medical District, NY 10001 • Tel: (800) 848-2639
+                Sri Lanka • Contact details configured by hospital administrator
               </p>
-              <p className="text-xs text-slate-500">License: VN-HMS-001 • support@vitanex-hms.health</p>
+              <p className="text-xs text-slate-500">Demonstration invoice • Not a tax invoice</p>
             </div>
           </div>
           <div className="text-right">
@@ -82,9 +83,9 @@ export const PrintInvoice: React.FC<PrintInvoiceProps> = ({ invoice, onClose }) 
           </div>
           <div className="text-right">
             <h3 className="font-bold text-slate-400 uppercase tracking-wider mb-2">Invoice Details</h3>
-            <p className="text-slate-600">Issue Date: <span className="font-semibold text-slate-800">{invoice.issue_date}</span></p>
-            <p className="text-slate-600">Due Date: <span className="font-semibold text-slate-800">{invoice.due_date}</span></p>
-            <p className="text-slate-600">Currency: <span className="font-semibold text-slate-800">USD ($)</span></p>
+            <p className="text-slate-600">Issue Date: <span className="font-semibold text-slate-800">{formatSriLankaDate(invoice.issue_date)}</span></p>
+            <p className="text-slate-600">Due Date: <span className="font-semibold text-slate-800">{formatSriLankaDate(invoice.due_date)}</span></p>
+            <p className="text-slate-600">Currency: <span className="font-semibold text-slate-800">Sri Lankan Rupee (LKR)</span></p>
           </div>
         </div>
 
@@ -105,8 +106,8 @@ export const PrintInvoice: React.FC<PrintInvoiceProps> = ({ invoice, onClose }) 
                 <td className="py-3 px-3 font-medium text-slate-900">{item.description}</td>
                 <td className="py-3 px-3 text-slate-500">{item.item_type.replace('_', ' ')}</td>
                 <td className="py-3 px-3 text-center text-slate-700">{item.quantity}</td>
-                <td className="py-3 px-3 text-right text-slate-700">${item.unit_price.toFixed(2)}</td>
-                <td className="py-3 px-3 text-right font-semibold text-slate-900">${item.total_price.toFixed(2)}</td>
+                <td className="py-3 px-3 text-right text-slate-700">{formatLKR(item.unit_price)}</td>
+                <td className="py-3 px-3 text-right font-semibold text-slate-900">{formatLKR(item.total_price)}</td>
               </tr>
             ))}
           </tbody>
@@ -117,36 +118,36 @@ export const PrintInvoice: React.FC<PrintInvoiceProps> = ({ invoice, onClose }) 
           <div className="w-64 space-y-2 text-xs">
             <div className="flex justify-between text-slate-600">
               <span>Subtotal:</span>
-              <span className="font-medium">${invoice.subtotal?.toFixed(2)}</span>
+              <span className="font-medium">{formatLKR(invoice.subtotal)}</span>
             </div>
             {invoice.discount_amount > 0 && (
               <div className="flex justify-between text-emerald-600">
                 <span>Discount ({invoice.discount_percent}%):</span>
-                <span>-${invoice.discount_amount?.toFixed(2)}</span>
+                <span>-{formatLKR(invoice.discount_amount)}</span>
               </div>
             )}
             <div className="flex justify-between text-slate-600">
               <span>Tax ({invoice.tax_percent}%):</span>
-              <span className="font-medium">${invoice.tax_amount?.toFixed(2)}</span>
+              <span className="font-medium">{formatLKR(invoice.tax_amount)}</span>
             </div>
             {invoice.insurance_covered > 0 && (
               <div className="flex justify-between text-sky-600">
                 <span>Insurance Covered:</span>
-                <span>-${invoice.insurance_covered?.toFixed(2)}</span>
+                <span>-{formatLKR(invoice.insurance_covered)}</span>
               </div>
             )}
             <div className="flex justify-between text-base font-extrabold text-slate-900 border-t-2 border-slate-900 pt-2">
               <span>Grand Total:</span>
-              <span className="text-vitanex-600">${invoice.grand_total?.toFixed(2)}</span>
+              <span className="text-vitanex-600">{formatLKR(invoice.grand_total)}</span>
             </div>
             <div className="flex justify-between text-slate-600">
               <span>Amount Paid:</span>
-              <span className="font-medium text-emerald-600">${invoice.paid_amount?.toFixed(2)}</span>
+              <span className="font-medium text-emerald-600">{formatLKR(invoice.paid_amount)}</span>
             </div>
             <div className="flex justify-between text-sm font-bold text-slate-900 border-t border-slate-200 pt-1">
               <span>Balance Due:</span>
               <span className={invoice.balance_amount > 0 ? 'text-rose-600' : 'text-emerald-600'}>
-                ${invoice.balance_amount?.toFixed(2)}
+                {formatLKR(invoice.balance_amount)}
               </span>
             </div>
           </div>
