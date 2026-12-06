@@ -32,6 +32,7 @@ class Settings:
     ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
 
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./vitanex_hms.db")
+    AUTO_CREATE_SCHEMA: bool = os.getenv("AUTO_CREATE_SCHEMA", "false").lower() == "true"
 
     HOSPITAL_NAME: str = os.getenv("HOSPITAL_NAME", "VitaNex Memorial Hospital & Research Center")
     HOSPITAL_CODE: str = os.getenv("HOSPITAL_CODE", "VN-HMS-001")
