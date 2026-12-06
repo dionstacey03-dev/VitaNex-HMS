@@ -3,8 +3,8 @@ import { Settings2, Building2, Clock, Globe, Save, Shield, Database, Bell, Check
 import { api } from '../services/api';
 
 interface HospitalSetting {
-  key: string;
-  value: string;
+  setting_key: string;
+  setting_value: string;
   description?: string;
 }
 
@@ -81,7 +81,7 @@ export default function Settings() {
         ]);
         const settData: Record<string, string> = {};
         const rawData = Array.isArray(settRes.data) ? settRes.data : (settRes.data.settings || []);
-        rawData.forEach((s: HospitalSetting) => { settData[s.key] = s.value; });
+        rawData.forEach((s: HospitalSetting) => { settData[s.setting_key] = s.setting_value; });
         setSettings(settData);
         setEditValues({ ...settData });
         setSystemHealth(healthRes.data);
@@ -94,8 +94,7 @@ export default function Settings() {
   const handleSave = async (groupKeys: string[]) => {
     setSaving(activeGroup);
     try {
-      const updates = groupKeys.map(key => ({ key, value: editValues[key] || '' }));
-      await api.put('/settings/bulk', { settings: updates });
+      await Promise.all(groupKeys.map(key => api.put(`/settings/${key}`, { setting_value: editValues[key] || '' })));
       setSettings(prev => {
         const next = { ...prev };
         groupKeys.forEach(k => { next[k] = editValues[k] || ''; });
