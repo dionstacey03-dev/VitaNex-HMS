@@ -46,11 +46,11 @@ def get_system_status(
         "status": "Healthy",
         "system_version": "1.0.0",
         "database_engine": "SQLAlchemy 2.0 (PostgreSQL / SQLite ready)",
-        "security_compliance": "HIPAA & GDPR Architecture Aligned (Role-Based Access Enforced)",
+        "security_compliance": "Not assessed for Sri Lankan healthcare regulatory compliance; formal review required before real-world use",
         "audit_logging": "Active",
         "backup_guidance": {
-            "automated_schedule": "Daily snapshots at 02:00 UTC",
-            "retention_period": "90 days point-in-time recovery",
+            "automated_schedule": "Configure and verify backups with the database provider; no backup schedule is provisioned by this demo app",
+            "retention_period": "Subject to the configured database provider plan and retention policy",
             "backup_command_postgres": "pg_dump -U vitanex_admin -d vitanex_hms -F c -b -v -f /backups/vitanex_$(date +%Y%m%d).dump",
             "restore_command_postgres": "pg_restore -U vitanex_admin -d vitanex_hms -v /backups/vitanex_target.dump"
         }
