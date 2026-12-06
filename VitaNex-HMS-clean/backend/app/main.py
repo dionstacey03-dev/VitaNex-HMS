@@ -5,6 +5,7 @@ from sqlalchemy import text
 from app.core.config import settings
 from app.core.database import engine, Base, SessionLocal
 from app.core.seed_data import seed_database
+import app.models.models  # Ensure all SQLAlchemy tables are registered before schema bootstrap
 
 from app.api.auth import router as auth_router
 from app.api.dashboard import router as dashboard_router
