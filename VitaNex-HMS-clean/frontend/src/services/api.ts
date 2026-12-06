@@ -1,4 +1,4 @@
-const API_BASE = '/api/v1';
+const API_BASE = `${(import.meta.env.VITE_API_BASE_URL || '').replace(/\\/$/, '')}/api/v1`;
 
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem('vitanex_token');
@@ -14,8 +14,8 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
   });
 
   if (response.status === 401) {
-    // If unauthorized, clear token if expired
-    // localStorage.removeItem('vitanex_token');
+    localStorage.removeItem('vitanex_token');
+    window.dispatchEvent(new CustomEvent('vitanex:unauthorized'));
   }
 
   if (!response.ok) {
