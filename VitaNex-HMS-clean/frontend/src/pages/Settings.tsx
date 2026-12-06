@@ -47,7 +47,7 @@ const settingDescriptions: Record<string, string> = {
   working_hours_end: 'Closing time (HH:MM format)',
   appointment_duration_minutes: 'Default consultation slot duration in minutes',
   max_appointments_per_doctor: 'Maximum appointments per doctor per day',
-  emergency_contact: 'Emergency department direct line',
+  emergency_contact: 'Sri Lanka national ambulance hotline reference or your hospital emergency contact',
   bed_occupancy_alert_threshold: 'Alert when occupancy exceeds this percentage',
   country: 'Country where the hospital operates (e.g., Sri Lanka)',
   currency: 'ISO 4217 currency code (LKR for Sri Lanka)',
