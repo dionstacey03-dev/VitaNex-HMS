@@ -202,7 +202,7 @@ export default function DoctorsStaff() {
                 <div>
                   <div className="text-xs text-gray-400">Consultation Fee</div>
                   <div className="text-sm font-semibold text-teal-600">
-                    {doctor.consultation_fee ? `$${doctor.consultation_fee}` : '—'}
+                    {doctor.consultation_fee ? formatLKR(doctor.consultation_fee) : '—'}
                   </div>
                 </div>
                 {doctor.experience_years && (
@@ -305,7 +305,7 @@ export default function DoctorsStaff() {
                   { label: 'Phone', value: selectedDoctor.phone || '—' },
                   { label: 'Qualification', value: selectedDoctor.qualification || '—' },
                   { label: 'Experience', value: selectedDoctor.experience_years ? `${selectedDoctor.experience_years} years` : '—' },
-                  { label: 'Consultation Fee', value: selectedDoctor.consultation_fee ? `$${selectedDoctor.consultation_fee}` : '—' },
+                  { label: 'Consultation Fee', value: selectedDoctor.consultation_fee ? formatLKR(selectedDoctor.consultation_fee) : '—' },
                   { label: 'Status', value: selectedDoctor.is_available ? 'Available' : 'Off Duty' },
                 ].map(({ label, value }) => (
                   <div key={label} className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
