@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { formatLKR } from '../utils/localization';
 import { 
   FlaskConical, Plus, Search, Filter, Printer, CheckCircle2, 
   AlertTriangle, Clock, FileText, ChevronRight, Check
@@ -354,7 +355,7 @@ export const Laboratory: React.FC = () => {
                   <th className="py-3 px-4">Sample Specimen</th>
                   <th className="py-3 px-4">Normal Reference Range</th>
                   <th className="py-3 px-4">Turnaround</th>
-                  <th className="py-3 px-4 text-right">Tariff ($)</th>
+                  <th className="py-3 px-4 text-right">Tariff (LKR)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-navy-700">
@@ -379,7 +380,7 @@ export const Laboratory: React.FC = () => {
                       {t.turnaround_hours} hours
                     </td>
                     <td className="py-3 px-4 text-right font-black text-navy-800 dark:text-white">
-                      ${t.price.toFixed(2)}
+                      {formatLKR(t.price)}
                     </td>
                   </tr>
                 ))}
@@ -467,7 +468,7 @@ export const Laboratory: React.FC = () => {
                       <span className="text-[10px] text-slate-400 block">{t.category} • Specimen: {t.sample_type}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold">${t.price.toFixed(2)}</span>
+                      <span className="font-mono font-bold">{formatLKR(t.price)}</span>
                       {isSelected ? <Check className="w-4 h-4 text-teal-600" /> : <div className="w-4 h-4 rounded border border-slate-300" />}
                     </div>
                   </div>
