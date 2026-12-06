@@ -22,6 +22,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
+    const handleUnauthorized = () => {
+      localStorage.removeItem('vitanex_token');
+      setToken(null);
+      setUser(null);
+    };
+    window.addEventListener('vitanex:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('vitanex:unauthorized', handleUnauthorized);
+  }, []);
+
+  useEffect(() => {
     let active = true;
 
     const initAuth = async () => {
