@@ -50,7 +50,7 @@ const settingDescriptions: Record<string, string> = {
   emergency_contact: 'Emergency department direct line',
   bed_occupancy_alert_threshold: 'Alert when occupancy exceeds this percentage',
   country: 'Country where the hospital operates (e.g., Sri Lanka)',
-  currency: 'ISO 4217 currency code (LKR for Sri Lanka)',,
+  currency: 'ISO 4217 currency code (LKR for Sri Lanka)',
   currency_symbol: 'Currency display label (Rs. or LKR for Sri Lanka)',
   timezone: 'IANA timezone identifier (Asia/Colombo for Sri Lanka)',
   date_format: 'Date display format (DD/MM/YYYY for Sri Lanka)',
