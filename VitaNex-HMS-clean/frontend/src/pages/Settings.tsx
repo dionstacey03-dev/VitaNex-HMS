@@ -77,7 +77,7 @@ export default function Settings() {
       try {
         const [settRes, healthRes] = await Promise.all([
           api.get('/settings'),
-          api.get('/settings/system/health'),
+          api.get('/settings/system-status'),
         ]);
         const settData: Record<string, string> = {};
         const rawData = Array.isArray(settRes.data) ? settRes.data : (settRes.data.settings || []);
