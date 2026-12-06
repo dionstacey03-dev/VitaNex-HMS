@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { formatLKR } from '../utils/localization';
 import { 
   Bed as BedIcon, CheckCircle2, AlertCircle, ArrowRightLeft, 
   LogOut, UserPlus, Filter, ShieldCheck, Clock, Building2, User
@@ -278,7 +279,7 @@ export const InpatientBeds: React.FC = () => {
                         {ward.name}
                       </h3>
                       <p className="text-xs text-slate-400">
-                        {ward.floor} • Tariff: ${ward.daily_rate}/day • Type: {ward.ward_type}
+                        {ward.floor} • Tariff: {formatLKR(ward.daily_rate)}/day • Type: {ward.ward_type}
                       </p>
                     </div>
                   </div>
