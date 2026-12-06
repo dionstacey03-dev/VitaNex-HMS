@@ -14,6 +14,7 @@ import { Badge } from '../components/Badge';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { DashboardStats } from '../types';
+import { formatLKR } from '../utils/localization';
 
 export const Dashboard: React.FC = () => {
   const { user, role } = useAuth();
@@ -148,8 +149,8 @@ export const Dashboard: React.FC = () => {
         />
         <StatCard
           title="Monthly Revenue"
-          value={`$${(stats?.total_revenue_month || 0).toLocaleString()}`}
-          subtitle={`$${(stats?.total_outstanding || 0).toLocaleString()} pending collections`}
+          value={formatLKR(stats?.total_revenue_month || 0)}
+          subtitle={`${formatLKR(stats?.total_outstanding || 0)} pending collections`}
           icon={DollarSign}
           colorTheme="navy"
           trend={{ value: 15.2, isPositive: true }}
@@ -303,7 +304,7 @@ export const Dashboard: React.FC = () => {
               <h3 className="text-sm font-bold text-navy-800 dark:text-white uppercase tracking-wider">
                 Financial Revenue vs Operational Expenses
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">Historical multi-month financial performance ($ USD)</p>
+              <p className="text-xs text-slate-400 mt-0.5">Historical multi-month financial performance (LKR)</p>
             </div>
             <Link to="/billing" className="text-xs text-vitanex-600 dark:text-vitanex-400 hover:underline font-semibold">
               Billing Hub →
@@ -314,9 +315,9 @@ export const Dashboard: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats?.revenue_trend || []}>
                 <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} tickLine={false} />
-                <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} tickFormatter={val => `$${val/1000}k`} />
+                <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} tickFormatter={val => `LKR ${(val/1000).toFixed(0)}k`} />
                 <Tooltip 
-                  formatter={(val: number) => `$${val.toLocaleString()}`}
+                  formatter={(val: number) => formatLKR(val)}
                   contentStyle={{ backgroundColor: '#0B132B', borderColor: '#1C2541', borderRadius: '12px', color: '#fff', fontSize: '11px' }} 
                 />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '11px' }} />
