@@ -1,11 +1,11 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 from app.core.config import settings
 from app.core.database import engine, Base, SessionLocal
 from app.core.seed_data import seed_database
 
-# Import all API routers
 from app.api.auth import router as auth_router
 from app.api.dashboard import router as dashboard_router
 from app.api.patients import router as patients_router
@@ -26,10 +26,9 @@ from app.api.notifications import router as notifications_router
 from app.api.settings import router as settings_router
 from app.api.audit_logs import router as audit_logs_router
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Development convenience only. Production schema changes must be applied with Alembic,
-    # and production accounts/data must be provisioned explicitly rather than seeded on startup.
     if settings.ENVIRONMENT != "production":
         Base.metadata.create_all(bind=engine)
         db = SessionLocal()
@@ -38,25 +37,26 @@ async def lifespan(app: FastAPI):
         finally:
             db.close()
     yield
-    # Shutdown logic if any
+
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
-    description="Production-Grade Multi-Department Smart Hospital Management System API",
+    description="Demonstration Hospital Management System API — not validated for clinical use",
     version=settings.VERSION,
-    lifespan=lifespan
+    lifespan=lifespan,
+    docs_url=None if settings.ENVIRONMENT == "production" else "/docs",
+    redoc_url=None if settings.ENVIRONMENT == "production" else "/redoc",
+    openapi_url=None if settings.ENVIRONMENT == "production" else "/openapi.json",
 )
 
-# Configure CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
-# Register API v1 Routers
 api_v1_prefix = settings.API_V1_STR
 app.include_router(auth_router, prefix=api_v1_prefix)
 app.include_router(dashboard_router, prefix=api_v1_prefix)
@@ -78,13 +78,24 @@ app.include_router(notifications_router, prefix=api_v1_prefix)
 app.include_router(settings_router, prefix=api_v1_prefix)
 app.include_router(audit_logs_router, prefix=api_v1_prefix)
 
-@app.get("/")
+
+@app.get("/", tags=["System"])
 def root():
     return {
         "system": settings.PROJECT_NAME,
         "tagline": settings.TAGLINE,
-        "status": "Online",
+        "status": "online",
         "version": settings.VERSION,
-        "api_docs": "/docs",
-        "openapi_url": "/openapi.json"
+        "environment": settings.ENVIRONMENT,
+        "clinical_use": False,
     }
+
+
+@app.get("/health", tags=["System"])
+def health():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+        return {"status": "ok", "database": "reachable"}
+    except Exception:
+        return {"status": "degraded", "database": "unreachable"}
