@@ -36,6 +36,9 @@ async def lifespan(app: FastAPI):
             seed_database(db)
         finally:
             db.close()
+    elif settings.AUTO_CREATE_SCHEMA:
+        # One-time bootstrap for a fresh hosted demo database; disable after first successful startup.
+        Base.metadata.create_all(bind=engine)
     yield
 
 
