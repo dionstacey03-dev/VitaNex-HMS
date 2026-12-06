@@ -5,13 +5,14 @@ import { Eye, EyeOff, Heart, Shield, Zap } from 'lucide-react';
 
 const testAccounts = [
   { role: 'Super Admin', username: 'admin', color: 'bg-purple-100 text-purple-700 border-purple-200' },
-  { role: 'Hospital Admin', username: 'hospital_admin', color: 'bg-blue-100 text-blue-700 border-blue-200' },
-  { role: 'Doctor', username: 'dr_smith', color: 'bg-teal-100 text-teal-700 border-teal-200' },
-  { role: 'Nurse', username: 'nurse_johnson', color: 'bg-green-100 text-green-700 border-green-200' },
-  { role: 'Receptionist', username: 'receptionist_mary', color: 'bg-yellow-100 text-yellow-700 border-yellow-200' },
-  { role: 'Pharmacist', username: 'pharmacist_lee', color: 'bg-orange-100 text-orange-700 border-orange-200' },
-  { role: 'Lab Tech', username: 'lab_tech_kim', color: 'bg-pink-100 text-pink-700 border-pink-200' },
-  { role: 'Accountant', username: 'accountant_dave', color: 'bg-indigo-100 text-indigo-700 border-indigo-200' },
+  { role: 'Hospital Admin', username: 'hospadmin', color: 'bg-blue-100 text-blue-700 border-blue-200' },
+  { role: 'Doctor', username: 'dr.sarah', color: 'bg-teal-100 text-teal-700 border-teal-200' },
+  { role: 'Nurse', username: 'nurse.clara', color: 'bg-green-100 text-green-700 border-green-200' },
+  { role: 'Receptionist', username: 'receptionist.maya', color: 'bg-yellow-100 text-yellow-700 border-yellow-200' },
+  { role: 'Pharmacist', username: 'pharma.elena', color: 'bg-orange-100 text-orange-700 border-orange-200' },
+  { role: 'Lab Tech', username: 'lab.alex', color: 'bg-pink-100 text-pink-700 border-pink-200' },
+  { role: 'Radiology Tech', username: 'rad.kevin', color: 'bg-cyan-100 text-cyan-700 border-cyan-200' },
+  { role: 'Accountant', username: 'acct.sophia', color: 'bg-indigo-100 text-indigo-700 border-indigo-200' },
 ];
 
 export default function Login() {
@@ -65,7 +66,7 @@ export default function Login() {
               Modern Hospital<br />Management System
             </h2>
             <p className="text-blue-100 text-base leading-relaxed mb-8">
-              A comprehensive, production-ready HMS built for modern healthcare facilities. Manage patients, appointments, billing, lab, pharmacy, and more — all in one place.
+              A full-featured hospital management demonstration covering patients, appointments, billing, laboratory, pharmacy, and hospital operations. Manage patients, appointments, billing, lab, pharmacy, and more — all in one place.
             </p>
             <div className="space-y-3">
               {[
@@ -172,7 +173,7 @@ export default function Login() {
             <div className="mt-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800">
               <p className="text-amber-800 dark:text-amber-300 text-xs font-medium mb-1">Demo System</p>
               <p className="text-amber-700 dark:text-amber-400 text-xs">
-                This is a demonstration system with pre-seeded data. Click any role on the left to auto-fill credentials.
+                {import.meta.env.DEV ? 'Local development includes seeded demo accounts. Use the role shortcuts on the left to fill development credentials.' : 'Hosted demonstration environment. Sign in with the administrator credentials supplied by the deployment owner. Additional staff accounts must be created by an administrator.'}
               </p>
             </div>
 
