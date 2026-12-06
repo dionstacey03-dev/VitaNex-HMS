@@ -73,7 +73,7 @@ export const Dashboard: React.FC = () => {
               Welcome back, {user?.full_name || 'Healthcare Professional'}
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-300 max-w-2xl">
-              Logged in as <span className="font-bold text-vitanex-300 capitalize">{role.replace('_', ' ')}</span>. All hospital systems, telemetry, emergency bays, and pharmacy dispensing are operating nominally.
+              Logged in as <span className="font-bold text-vitanex-300 capitalize">{role.replace('_', ' ')}</span>. Demonstration workspace configured for Sri Lanka. Metrics reflect records entered into this demo environment.
             </p>
           </div>
 
@@ -213,7 +213,7 @@ export const Dashboard: React.FC = () => {
                 Past 7 days inpatient intake flow vs discharge turnover
               </p>
             </div>
-            <Badge variant="primary" dot>Live Telemetry</Badge>
+            <Badge variant="primary" dot>Demo Metrics</Badge>
           </div>
 
           <div className="h-72 mt-4 w-full">
