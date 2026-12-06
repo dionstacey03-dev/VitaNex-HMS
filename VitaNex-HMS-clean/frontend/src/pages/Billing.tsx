@@ -9,7 +9,7 @@ import { Modal } from '../components/Modal';
 import { PrintInvoice } from '../components/PrintInvoice';
 import { api } from '../services/api';
 import { Invoice, Patient, Payment } from '../types';
-import { formatLKR } from '../utils/localization';
+import { formatLKR, formatSriLankaDate } from '../utils/localization';
 
 export const Billing: React.FC = () => {
   const [invoices, setInvoices] = useState<Invoice[]>([]);
@@ -251,21 +251,21 @@ export const Billing: React.FC = () => {
                   </td>
 
                   <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
-                    <span>Issued: {inv.issue_date}</span>
-                    <span className="block text-[10px] text-slate-400">Due: {inv.due_date}</span>
+                    <span>Issued: {formatSriLankaDate(inv.issue_date)}</span>
+                    <span className="block text-[10px] text-slate-400">Due: {formatSriLankaDate(inv.due_date)}</span>
                   </td>
 
                   <td className="py-3 px-4 font-bold text-navy-800 dark:text-white">
-                    ${inv.grand_total?.toFixed(2)}
+                    {formatLKR(inv.grand_total)}
                   </td>
 
                   <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">
-                    ${inv.paid_amount?.toFixed(2)}
+                    {formatLKR(inv.paid_amount)}
                   </td>
 
                   <td className="py-3 px-4 font-bold">
                     <span className={inv.balance_amount > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400'}>
-                      ${inv.balance_amount?.toFixed(2)}
+                      {formatLKR(inv.balance_amount)}
                     </span>
                   </td>
 
