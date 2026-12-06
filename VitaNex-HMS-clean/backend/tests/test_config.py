@@ -55,3 +55,13 @@ class SchemaBootstrapSettingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SriLankaDefaultsTests(unittest.TestCase):
+    def test_sri_lanka_localization_defaults_are_used(self):
+        from app.core.config import settings
+        self.assertEqual(settings.COUNTRY, "Sri Lanka")
+        self.assertEqual(settings.CURRENCY, "LKR")
+        self.assertEqual(settings.HOSPITAL_TIMEZONE, "Asia/Colombo")
+        self.assertEqual(settings.HOSPITAL_PHONE, "+94")
+
