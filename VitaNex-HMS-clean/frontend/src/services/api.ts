@@ -1,5 +1,10 @@
 const API_BASE = `${(import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')}/api/v1`;
 
+function handleUnauthorized() {
+  localStorage.removeItem('vitanex_token');
+  window.dispatchEvent(new CustomEvent('vitanex:unauthorized'));
+}
+
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem('vitanex_token');
   const headers: HeadersInit = {
@@ -13,10 +18,7 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     headers,
   });
 
-  if (response.status === 401) {
-    localStorage.removeItem('vitanex_token');
-    window.dispatchEvent(new CustomEvent('vitanex:unauthorized'));
-  }
+  if (response.status === 401) handleUnauthorized();
 
   if (!response.ok) {
     let errorMessage = `Error ${response.status}: ${response.statusText}`;
@@ -56,6 +58,7 @@ export const api = {
     if (config.responseType === 'blob') {
       const token = localStorage.getItem('vitanex_token');
       const response = await fetch(`${API_BASE}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+      if (response.status === 401) handleUnauthorized();
       if (!response.ok) throw new Error(`Error ${response.status}: ${response.statusText}`);
       return { data: await response.blob() };
     }
