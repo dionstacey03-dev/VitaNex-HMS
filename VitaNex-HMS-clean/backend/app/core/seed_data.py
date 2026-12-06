@@ -709,22 +709,32 @@ def seed_database(db: Session):
         )
         db.add(eq)
 
-    # 19. Hospital Settings
+    # 19. Hospital Settings (Sri Lanka defaults)
     settings_data = [
-        ("hospital_name", "VitaNex Demonstration Hospital", "Branding", "Official legal registered hospital healthcare facility name"),
-        ("hospital_code", "VN-HMS-001", "System", "Unique hospital license and identifier code"),
-        ("tagline", "Smarter Care. Connected Health.", "Branding", "Public institutional healthcare motto"),
-        ("contact_phone", "+94", "Contact", "Main hospital switchboard customer assistance phone number"),
-        ("emergency_phone", "1990 (Suwa Seriya)", "Contact", "24/7 Rapid response emergency ambulance hotline"),
-        ("contact_email", "support@vitanex-hms.health", "Contact", "Official administrative correspondence email"),
-        ("currency_symbol", "LKR", "Finance", "Standard default financial display currency symbol"),
-        ("hospital_timezone", "Asia/Colombo", "Localization", "Official operational hospital time zone"),
+        ("hospital_name", "VitaNex Demonstration Hospital", "Branding", "Demonstration hospital name"),
+        ("hospital_address", "Sri Lanka", "Contact", "Enter the hospital street address, city, district and province"),
+        ("hospital_phone", "+94", "Contact", "Enter the hospital phone number in Sri Lankan international format"),
+        ("hospital_email", "support@vitanex-hms.demo", "Contact", "Demonstration contact email; replace with an owned hospital address"),
+        ("hospital_website", "", "Contact", "Hospital website URL"),
+        ("hospital_tagline", "Smarter Care. Connected Health.", "Branding", "Hospital tagline"),
+        ("hospital_registration_number", "", "Governance", "Enter the verified registration number issued by the relevant Sri Lankan authority"),
+        ("working_hours_start", "00:00", "Operations", "24-hour hospital operations start time"),
+        ("working_hours_end", "23:59", "Operations", "24-hour hospital operations end time"),
+        ("appointment_duration_minutes", "15", "Operations", "Default appointment slot duration in minutes"),
+        ("max_appointments_per_doctor", "40", "Operations", "Configurable appointment capacity per doctor per day"),
+        ("emergency_contact", "1990 (Suwa Seriya national ambulance service)", "Contact", "Sri Lanka national pre-hospital ambulance hotline; not the hospital switchboard"),
+        ("bed_occupancy_alert_threshold", "85", "Operations", "Alert threshold percentage for bed occupancy"),
         ("country", "Sri Lanka", "Localization", "Hospital operating country"),
-        ("currency", "LKR", "Finance", "ISO 4217 currency code"),
+        ("currency", "LKR", "Localization", "ISO 4217 currency code"),
+        ("currency_symbol", "Rs.", "Localization", "Sri Lankan Rupee display symbol"),
+        ("timezone", "Asia/Colombo", "Localization", "Sri Lanka Standard Time timezone"),
         ("date_format", "DD/MM/YYYY", "Localization", "Sri Lankan date display format"),
-        ("language", "en", "Localization", "Default language; Sinhala and Tamil translations are not yet included"),
-        ("tax_rate_percent", "0.0", "Finance", "Standard value added healthcare services tax percentage"),
-        ("default_consultation_fee", "120.0", "Clinical", "Base standard outpatient general consultation tariff"),
+        ("language", "en", "Localization", "Default UI language; Sinhala and Tamil translations are not yet available"),
+        ("email_notifications_enabled", "false", "Notifications", "Email notifications disabled until a provider is configured"),
+        ("sms_notifications_enabled", "false", "Notifications", "SMS notifications disabled until a Sri Lankan SMS provider is configured"),
+        ("appointment_reminder_hours", "24", "Notifications", "Hours before an appointment to send a reminder"),
+        ("low_stock_alert_threshold", "10", "Notifications", "Default low stock alert threshold"),
+        ("near_expiry_alert_days", "30", "Notifications", "Days before expiry to trigger an alert"),
     ]
     for key, val, cat, desc in settings_data:
         h_set = HospitalSetting(setting_key=key, setting_value=val, category=cat, description=desc)
