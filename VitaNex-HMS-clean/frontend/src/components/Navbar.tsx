@@ -62,15 +62,15 @@ export const Navbar: React.FC<{ onMenuToggle: () => void }> = ({ onMenuToggle })
   };
 
   const rolesList = [
-    { id: 'super_admin', label: 'Super Administrator', subtitle: 'Marcus Vance' },
-    { id: 'hospital_admin', label: 'Hospital Administrator', subtitle: 'Victoria Sterling' },
-    { id: 'doctor', label: 'Doctor / Cardiologist', subtitle: 'Dr. Sarah Lin, MD' },
-    { id: 'nurse', label: 'Registered Nurse (ER)', subtitle: 'Clara Barton, RN' },
-    { id: 'receptionist', label: 'Front Desk Receptionist', subtitle: 'Maya Patel' },
-    { id: 'pharmacist', label: 'Chief Pharmacist', subtitle: 'Elena Rostova, PharmD' },
-    { id: 'lab_technician', label: 'Laboratory Tech', subtitle: 'Alex Mercer, MLS' },
-    { id: 'radiology_technician', label: 'Radiology Tech', subtitle: 'Kevin Hayes, RT' },
-    { id: 'accountant', label: 'Hospital Accountant', subtitle: 'Sophia Martinez, CPA' },
+    { id: 'super_admin', label: 'Super Administrator', subtitle: 'N. Perera' },
+    { id: 'hospital_admin', label: 'Hospital Administrator', subtitle: 'S. Fernando' },
+    { id: 'doctor', label: 'Doctor / Cardiologist', subtitle: 'Dr. A. Perera' },
+    { id: 'nurse', label: 'Registered Nurse (ER)', subtitle: 'N. Jayasinghe, RN' },
+    { id: 'receptionist', label: 'Front Desk Receptionist', subtitle: 'K. Silva' },
+    { id: 'pharmacist', label: 'Chief Pharmacist', subtitle: 'D. Fernando, Pharmacist' },
+    { id: 'lab_technician', label: 'Laboratory Tech', subtitle: 'R. Perera, Lab Technologist' },
+    { id: 'radiology_technician', label: 'Radiology Tech', subtitle: 'S. Bandara, Radiographer' },
+    { id: 'accountant', label: 'Hospital Accountant', subtitle: 'M. Jayawardena, Accountant' },
   ];
 
   return (
@@ -89,12 +89,12 @@ export const Navbar: React.FC<{ onMenuToggle: () => void }> = ({ onMenuToggle })
 
         <div className="hidden sm:flex items-center gap-2 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Operational</span>
+          <span>Demo Environment</span>
         </div>
 
         <div className="hidden md:flex items-center gap-1.5 text-xs text-rose-600 dark:text-rose-400 font-semibold bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 px-2.5 py-1 rounded-full">
           <PhoneCall className="w-3.5 h-3.5" />
-          <span>ER Hotline: (800) 911-8482</span>
+          <span>Ambulance: 1990 · Suwa Seriya</span>
         </div>
       </div>
 
