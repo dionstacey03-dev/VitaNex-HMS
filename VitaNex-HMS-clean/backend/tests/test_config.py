@@ -37,5 +37,21 @@ class CorsOriginsTests(unittest.TestCase):
             )
 
 
+class SchemaBootstrapSettingTests(unittest.TestCase):
+    def test_schema_bootstrap_is_disabled_by_default(self):
+        with patch.dict(os.environ, {}, clear=True):
+            from importlib import reload
+            import app.core.config as config
+            reload(config)
+            self.assertFalse(config.settings.AUTO_CREATE_SCHEMA)
+
+    def test_schema_bootstrap_can_be_enabled_explicitly(self):
+        with patch.dict(os.environ, {"AUTO_CREATE_SCHEMA": "true"}, clear=True):
+            from importlib import reload
+            import app.core.config as config
+            reload(config)
+            self.assertTrue(config.settings.AUTO_CREATE_SCHEMA)
+
+
 if __name__ == "__main__":
     unittest.main()
