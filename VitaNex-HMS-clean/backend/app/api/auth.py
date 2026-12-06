@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import verify_password, create_access_token
 from app.core.dependencies import get_current_user, record_audit
+from app.core.config import settings
 from app.models.models import User, Role
 from app.schemas.schemas import Token, LoginRequest, SwitchRoleRequest, UserOut, RoleOut
 
@@ -60,6 +61,8 @@ def switch_demo_role(
     super_admin, hospital_admin, doctor, nurse, receptionist, pharmacist, lab_technician,
     radiology_technician, accountant.
     """
+    if settings.ENVIRONMENT == "production":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Demo role switching is disabled in production")
     if not current_user.role or current_user.role.name != "super_admin":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only a super administrator can switch demo roles")
 
