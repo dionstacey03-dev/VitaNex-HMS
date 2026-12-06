@@ -67,6 +67,7 @@ Copy `.env.example` to the appropriate service environment and set values for th
 | `DATABASE_URL` | SQLAlchemy database connection URL |
 | `HOSPITAL_TIMEZONE` | Defaults to `Asia/Colombo`; use an IANA timezone |
 | `CORS_ORIGINS` | Comma-separated exact frontend origins, without paths |
+| `AUTO_CREATE_SCHEMA` | Optional one-time bootstrap for a fresh demo database; disable after successful initialization |
 | `VITE_API_BASE_URL` | Frontend build-time API origin; leave blank for same-origin/reverse-proxy setups |
 | `VITE_API_PROXY_TARGET` | Local Vite development proxy target |
 
@@ -89,17 +90,26 @@ Production startup intentionally does not create tables or seed demo data. Apply
 
 The repository includes backend smoke-test scripts, not a complete automated acceptance suite. Run the frontend type-check/build with `npm ci` followed by `npm run build`. Run Python syntax validation from `backend/` with `python -m compileall -q app alembic`. Exercise authentication, role permissions and each module against a disposable test database before release.
 
-## Deployment notes
+## Free demo deployment (Vercel + Neon)
 
-Deploy the backend as an ASGI service using:
+The repository is configured for a free-tier demonstration deployment:
+- Frontend: Vercel Hobby project rooted at `VitaNex-HMS-clean/frontend`.
+- API: Vercel Hobby Python/FastAPI project rooted at `VitaNex-HMS-clean/backend`, deployed in Singapore (`sin1`).
+- Database: Neon Free PostgreSQL project in AWS Singapore (`aws-ap-southeast-1`).
+
+Configure these API environment variables in Vercel: `ENVIRONMENT=production`, `SECRET_KEY` (unique high-entropy secret), `DATABASE_URL` (Neon pooled connection string), `CORS_ORIGINS` (the exact frontend production origin), and `HOSPITAL_TIMEZONE=Asia/Colombo`. For the initial demo database only, `AUTO_CREATE_SCHEMA=true` allows SQLAlchemy to create the tables at the first successful API startup without inserting demo data. After verifying the database and API, set it back to `false` and redeploy. For ongoing schema changes, use reviewed Alembic migrations rather than automatic schema creation.
+
+Set the frontend build variable `VITE_API_BASE_URL` to the API origin (no trailing slash), then redeploy the frontend. Keep all secrets in provider environment settings; never put them in Git.
+
+Free tiers have quotas and may change. Neon Free currently has bounded compute/storage/transfer allowances, and Vercel Hobby has function and usage limits. Monitor usage; usage beyond a free allowance may require an upgrade or cause service limits. This setup is for a low-traffic demo, not guaranteed always-on hosting.
+
+For local or other hosting setups, the backend can still be run as an ASGI service:
 
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}
 ```
 
-Run from the `backend/` directory after installing `requirements.txt`. Set `ENVIRONMENT=production`, `SECRET_KEY`, `DATABASE_URL`, `HOSPITAL_TIMEZONE` and `CORS_ORIGINS` in the hosting provider's secret/environment settings. Configure the service health-check path as `/health`.
-
-Build the frontend from `frontend/` using `npm ci && npm run build`, then publish `dist/` with a static host. Set `VITE_API_BASE_URL` at build time when the API has a separate origin. Configure SPA fallback/rewrite behavior so React Router routes return `index.html`.
+Run from the `backend/` directory after installing `requirements.txt`. Configure `/health` as the service health-check path.
 
 These deployment instructions do not mean that the application is production-ready for healthcare operations.
 
