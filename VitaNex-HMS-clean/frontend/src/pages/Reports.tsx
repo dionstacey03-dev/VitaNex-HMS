@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BarChart2, TrendingUp, Users, Calendar, BedDouble, FlaskConical, DollarSign, Download, Filter } from 'lucide-react';
 import { AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { api } from '../services/api';
+import { formatLKR } from '../utils/localization';
 
 const TEAL = '#14B8A6';
 const NAVY = '#0B132B';
