@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Users, Stethoscope, Star, Phone, Mail, Calendar, Plus, Search, Filter, ChevronDown, Clock, CheckCircle } from 'lucide-react';
 import { api } from '../services/api';
+import { formatLKR } from '../utils/localization';
 
 interface Doctor {
   id: number;
