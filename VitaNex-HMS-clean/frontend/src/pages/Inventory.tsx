@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Package, AlertTriangle, Plus, Search, Truck, Wrench, TrendingDown, Archive } from 'lucide-react';
 import { api } from '../services/api';
+import { formatLKR } from '../utils/localization';
 
 interface InventoryItem {
   id: number;
