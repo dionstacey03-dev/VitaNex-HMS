@@ -10,7 +10,7 @@ from app.schemas.schemas import (
     RadiologyCatalogOut, RadiologyRequestCreate, RadiologyRequestUpdate, RadiologyRequestOut
 )
 
-router = APIRouter(prefix="/radiology", tags=["Radiology & Imaging"])
+router = APIRouter(prefix="/radiology", tags=["Radiology & Imaging"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse", "radiology_technician"]))])
 
 def generate_radiology_number(db: Session) -> str:
     """Generate next sequential radiology request number: VN-RAD-YYYY-XXXX"""

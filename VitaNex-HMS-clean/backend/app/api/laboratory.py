@@ -10,7 +10,7 @@ from app.schemas.schemas import (
     LabTestCatalogOut, LabOrderCreate, LabOrderOut, LabResultOut, LabResultEntry
 )
 
-router = APIRouter(prefix="/laboratory", tags=["Laboratory Management"])
+router = APIRouter(prefix="/laboratory", tags=["Laboratory Management"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse", "lab_technician"]))])
 
 def generate_lab_order_number(db: Session) -> str:
     """Generate next sequential lab order number: VN-LAB-YYYY-XXXX"""

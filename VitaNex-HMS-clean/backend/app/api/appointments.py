@@ -4,11 +4,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from sqlalchemy import desc
 from app.core.database import get_db
-from app.core.dependencies import get_current_user, record_audit
+from app.core.dependencies import get_current_user, require_roles, record_audit
 from app.models.models import User, Appointment, Patient, DoctorProfile
 from app.schemas.schemas import AppointmentCreate, AppointmentUpdate, AppointmentOut
 
-router = APIRouter(prefix="/appointments", tags=["Appointments"])
+router = APIRouter(prefix="/appointments", tags=["Appointments"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse", "receptionist"]))])
 
 def generate_appointment_number(db: Session) -> str:
     """Generate next sequential unique appointment number: VN-APT-YYYY-XXXX"""

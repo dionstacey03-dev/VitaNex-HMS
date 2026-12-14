@@ -14,7 +14,7 @@ from app.schemas.schemas import (
     PrescriptionOut, PrescriptionCreate, DispenseRequest
 )
 
-router = APIRouter(prefix="/pharmacy", tags=["Pharmacy Management"])
+router = APIRouter(prefix="/pharmacy", tags=["Pharmacy Management"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse", "pharmacist"]))])
 
 def generate_prescription_number(db: Session) -> str:
     """Generate next sequential prescription number: VN-RX-YYYY-XXXX"""

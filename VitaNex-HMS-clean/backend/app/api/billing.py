@@ -10,7 +10,7 @@ from app.schemas.schemas import (
     InvoiceOut, InvoiceCreate, PaymentOut, PaymentCreate
 )
 
-router = APIRouter(prefix="/billing", tags=["Billing & Payments"])
+router = APIRouter(prefix="/billing", tags=["Billing & Payments"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "accountant"]))])
 
 def generate_invoice_number(db: Session) -> str:
     """Generate next sequential invoice number: VN-INV-YYYY-XXXX"""

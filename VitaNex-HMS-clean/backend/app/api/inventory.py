@@ -9,7 +9,7 @@ from app.schemas.schemas import (
     InventoryItemOut, SupplierOut, PurchaseOrderOut, EquipmentOut
 )
 
-router = APIRouter(prefix="/inventory", tags=["Inventory & Procurement"])
+router = APIRouter(prefix="/inventory", tags=["Inventory & Procurement"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "accountant", "pharmacist", "lab_technician", "radiology_technician"]))])
 
 @router.get("/items", response_model=List[InventoryItemOut])
 def list_inventory_items(

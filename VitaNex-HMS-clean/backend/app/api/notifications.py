@@ -38,7 +38,10 @@ def mark_notification_read(
     current_user: User = Depends(get_current_user)
 ):
     """Mark a notification as read."""
-    notif = db.query(Notification).filter(Notification.id == id).first()
+    notif = db.query(Notification).filter(
+        Notification.id == id,
+        or_(Notification.user_id == current_user.id, Notification.user_id.is_(None)),
+    ).first()
     if not notif:
         raise HTTPException(status_code=404, detail="Notification not found")
         

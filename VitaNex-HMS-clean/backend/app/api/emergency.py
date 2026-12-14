@@ -4,11 +4,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from sqlalchemy import desc, case
 from app.core.database import get_db
-from app.core.dependencies import get_current_user, record_audit
+from app.core.dependencies import get_current_user, require_roles, record_audit
 from app.models.models import User, EmergencyCase, Patient
 from app.schemas.schemas import EmergencyCreate, EmergencyUpdate, EmergencyOut
 
-router = APIRouter(prefix="/emergency", tags=["Emergency Department"])
+router = APIRouter(prefix="/emergency", tags=["Emergency Department"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse"]))])
 
 def generate_emergency_number(db: Session) -> str:
     """Generate next sequential unique emergency code: VN-EMG-YYYY-XXXX"""
