@@ -12,7 +12,7 @@ from app.schemas.schemas import (
     WardOut, BedOut, RoomOut, AdmissionCreate, AdmissionUpdate, AdmissionOut
 )
 
-router = APIRouter(prefix="/inpatient", tags=["Inpatient & Bed Management (IPD)"])
+router = APIRouter(prefix="/inpatient", tags=["Inpatient & Bed Management (IPD)"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse"]))])
 
 def generate_admission_number(db: Session) -> str:
     """Generate next sequential unique admission number: VN-ADM-YYYY-XXXX"""
