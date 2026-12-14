@@ -14,7 +14,7 @@ from app.schemas.schemas import (
     AppointmentOut, EMROut, AdmissionOut, InvoiceOut, PrescriptionOut, LabOrderOut
 )
 
-router = APIRouter(prefix="/patients", tags=["Patients"])
+router = APIRouter(prefix="/patients", tags=["Patients"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse", "receptionist"]))])
 
 def generate_patient_id(db: Session) -> str:
     """Generate next sequential unique VitaNex patient ID: VN-PAT-YYYY-XXXX"""
@@ -148,7 +148,7 @@ def delete_patient(
 def get_patient_360_profile(
     id: int,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse"]))
 ):
     """
     Patient 360 View: Consolidated history across appointments, EMRs,
@@ -182,7 +182,7 @@ def upload_patient_document(
     id: int,
     doc_in: PatientDocumentCreate,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse"]))
 ):
     """Attach document or medical report to patient record."""
     patient = db.query(Patient).filter(Patient.id == id).first()
