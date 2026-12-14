@@ -79,6 +79,6 @@ class NotificationOwnershipTests(unittest.TestCase):
         with self.assertRaises(HTTPException):
             mark_notification_read(99, db, user)
 
-        predicate = str(query.filter.call_args.args[0])
+        predicate = " ".join(str(arg) for arg in query.filter.call_args.args)
         self.assertIn("notifications.user_id", predicate)
         self.assertIn("notifications.id", predicate)
