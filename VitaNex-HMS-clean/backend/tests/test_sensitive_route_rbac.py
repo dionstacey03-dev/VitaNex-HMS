@@ -82,3 +82,53 @@ class NotificationOwnershipTests(unittest.TestCase):
         predicate = " ".join(str(arg) for arg in query.filter.call_args.args)
         self.assertIn("notifications.user_id", predicate)
         self.assertIn("notifications.id", predicate)
+
+
+class DashboardDataMinimizationTests(unittest.TestCase):
+    def setUp(self):
+        from app.api.dashboard import redact_dashboard_payload
+        self.redact = redact_dashboard_payload
+        self.payload = {
+            "today_revenue": 1200.0,
+            "total_revenue_month": 24000.0,
+            "total_outstanding": 3500.0,
+            "revenue_trend": [{"month": "Dec", "revenue": 24000}],
+            "recent_activities": [{"details": "Patient record viewed"}],
+            "upcoming_appointments": [{"patient_name": "Private Patient"}],
+            "urgent_emergency_cases": [{"patient_name": "Private Patient"}],
+            "pharmacy_low_stock_count": 3,
+            "pharmacy_near_expiry_count": 2,
+            "pending_lab_tests": 4,
+        }
+
+    def test_receptionist_receives_no_financial_or_clinical_detail_lists(self):
+        result = self.redact(self.payload, "receptionist")
+        self.assertEqual(result["today_revenue"], 0.0)
+        self.assertEqual(result["total_revenue_month"], 0.0)
+        self.assertEqual(result["total_outstanding"], 0.0)
+        self.assertEqual(result["revenue_trend"], [])
+        self.assertEqual(result["recent_activities"], [])
+        self.assertEqual(result["upcoming_appointments"], [])
+        self.assertEqual(result["urgent_emergency_cases"], [])
+        self.assertEqual(result["pharmacy_low_stock_count"], 0)
+        self.assertEqual(result["pending_lab_tests"], 0)
+
+    def test_accountant_receives_finance_but_not_patient_activity_lists(self):
+        result = self.redact(self.payload, "accountant")
+        self.assertEqual(result["today_revenue"], 1200.0)
+        self.assertEqual(result["revenue_trend"], self.payload["revenue_trend"])
+        self.assertEqual(result["recent_activities"], [])
+        self.assertEqual(result["upcoming_appointments"], [])
+        self.assertEqual(result["urgent_emergency_cases"], [])
+
+    def test_doctor_receives_clinical_lists_but_not_financial_or_audit_details(self):
+        result = self.redact(self.payload, "doctor")
+        self.assertEqual(result["today_revenue"], 0.0)
+        self.assertEqual(result["revenue_trend"], [])
+        self.assertEqual(result["recent_activities"], [])
+        self.assertEqual(result["upcoming_appointments"], self.payload["upcoming_appointments"])
+        self.assertEqual(result["urgent_emergency_cases"], self.payload["urgent_emergency_cases"])
+
+    def test_admin_receives_full_dashboard_payload(self):
+        result = self.redact(self.payload, "hospital_admin")
+        self.assertEqual(result, self.payload)
