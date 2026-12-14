@@ -14,6 +14,39 @@ from app.schemas.schemas import DashboardStatsOut, AppointmentOut, EmergencyOut
 
 router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
 
+def redact_dashboard_payload(payload: Dict[str, Any], role_name: str) -> Dict[str, Any]:
+    """Remove dashboard fields that are not needed by the caller's hospital role."""
+    result = dict(payload)
+    role = (role_name or "").lower()
+    is_admin = role in {"super_admin", "hospital_admin"}
+    is_finance = is_admin or role == "accountant"
+    is_clinical = is_admin or role in {"doctor", "nurse"}
+    is_pharmacy = is_admin or role == "pharmacist"
+    is_lab = is_admin or role in {"doctor", "nurse", "lab_technician"}
+
+    if not is_admin:
+        result["recent_activities"] = []
+
+    if not is_finance:
+        result["today_revenue"] = 0.0
+        result["total_revenue_month"] = 0.0
+        result["total_outstanding"] = 0.0
+        result["revenue_trend"] = []
+
+    if not is_clinical:
+        result["upcoming_appointments"] = []
+        result["urgent_emergency_cases"] = []
+
+    if not is_pharmacy:
+        result["pharmacy_low_stock_count"] = 0
+        result["pharmacy_near_expiry_count"] = 0
+
+    if not is_lab:
+        result["pending_lab_tests"] = 0
+
+    return result
+
+
 @router.get("/stats", response_model=DashboardStatsOut)
 def get_dashboard_stats(
     db: Session = Depends(get_db),
@@ -155,7 +188,7 @@ def get_dashboard_stats(
         EmergencyCase.status.in_(["Triage", "In-Bed", "In-Treatment"])
     ).order_by(EmergencyCase.arrival_time.desc()).limit(5).all()
 
-    return {
+    payload = {
         "total_patients": total_patients,
         "active_inpatient_admissions": active_inpatient_admissions,
         "today_appointments": today_appointments,
@@ -179,3 +212,5 @@ def get_dashboard_stats(
         "upcoming_appointments": upcoming_appointments,
         "urgent_emergency_cases": urgent_emergency_cases,
     }
+    role_name = current_user.role.name if current_user.role else ""
+    return redact_dashboard_payload(payload, role_name)
