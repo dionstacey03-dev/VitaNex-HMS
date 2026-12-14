@@ -61,3 +61,24 @@ class SensitiveRouteRBACTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NotificationOwnershipTests(unittest.TestCase):
+    def test_mark_read_query_is_scoped_to_owner_or_broadcast(self):
+        from unittest.mock import Mock
+        from fastapi import HTTPException
+        from app.api.notifications import mark_notification_read
+
+        query = Mock()
+        query.filter.return_value = query
+        query.first.return_value = None
+        db = Mock()
+        db.query.return_value = query
+        user = SimpleNamespace(id=12)
+
+        with self.assertRaises(HTTPException):
+            mark_notification_read(99, db, user)
+
+        predicate = str(query.filter.call_args.args[0])
+        self.assertIn("notifications.user_id", predicate)
+        self.assertIn("notifications.id", predicate)
