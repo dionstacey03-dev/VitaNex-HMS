@@ -4,11 +4,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from sqlalchemy import desc, func
 from app.core.database import get_db
-from app.core.dependencies import get_current_user, record_audit
+from app.core.dependencies import get_current_user, require_roles, record_audit
 from app.models.models import User, OPDQueue, Patient, Department
 from app.schemas.schemas import OPDQueueCreate, OPDQueueUpdate, OPDQueueOut
 
-router = APIRouter(prefix="/opd", tags=["Outpatient Department (OPD)"])
+router = APIRouter(prefix="/opd", tags=["Outpatient Department (OPD)"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse", "receptionist"]))])
 
 def generate_opd_token(db: Session, department_code: str) -> str:
     """Generate daily queue token: OPD-{DEPT_CODE}-{NUM} e.g. OPD-CARD-04"""
