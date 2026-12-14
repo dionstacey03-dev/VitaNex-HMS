@@ -8,7 +8,7 @@ from app.schemas.schemas import (
     DoctorProfileOut, DoctorProfileUpdate, StaffProfileOut, StaffProfileUpdate, UserOut
 )
 
-router = APIRouter(prefix="/staff", tags=["Doctors & Staff"])
+router = APIRouter(prefix="/staff", tags=["Doctors & Staff"], dependencies=[Depends(require_roles(["super_admin", "hospital_admin", "doctor", "nurse", "receptionist"]))])
 
 @router.get("/doctors", response_model=List[DoctorProfileOut])
 def list_doctors(
